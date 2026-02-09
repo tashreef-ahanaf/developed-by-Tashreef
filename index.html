@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wait... I have a question! 🤔</title>
+    <style>
+        body {
+            margin: 0; padding: 0; height: 100vh;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            background: #1a1a1a; color: white;
+            font-family: 'Poppins', sans-serif; overflow: hidden;
+            transition: background 0.5s;
+        }
+        #container { text-align: center; padding: 20px; z-index: 10; }
+        h1 { font-size: 2rem; margin-bottom: 30px; min-height: 80px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .btns { position: relative; height: 200px; width: 100%; display: flex; justify-content: center; gap: 20px; }
+        button {
+            padding: 15px 35px; font-size: 1.2rem; border: none;
+            border-radius: 50px; cursor: pointer; font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        #yesBtn { background: #ff4d6d; color: white; box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4); }
+        #noBtn { background: #444; color: #ccc; position: absolute; }
+        
+        /* Footer/Credit Style */
+        footer {
+            position: fixed; bottom: 10px; width: 100%;
+            text-align: center; font-size: 0.8rem; color: rgba(255,255,255,0.3);
+            letter-spacing: 1px;
+        }
+
+        .heart {
+            position: absolute; color: #ff4d6d; font-size: 20px;
+            animation: moveUp 4s linear infinite; z-index: 1;
+        }
+        @keyframes moveUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <h1 id="question">Wait! Before you go, can I ask you something? 👉👈</h1>
+        <div class="btns">
+            <button id="yesBtn" onclick="nextStep()">Yes, sure!</button>
+            <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">No 🙄</button>
+        </div>
+    </div>
+
+    <footer>Developed with ❤️ by Tashreef</footer>
+
+    <script>
+        let step = 0;
+        const questions = [
+            "Are you sure you want to proceed? It's risky! ⚠️",
+            "Do you think you are the cutest person alive? 😊",
+            "Even cuter than a baby panda? 🐼",
+            "Okay, last one... Will you be mine forever? ❤️"
+        ];
+        
+        const yesTexts = ["Bring it on!", "Of course! 😎", "Yes, I am! ✨", "YES! YES! YES! 😍"];
+
+        function nextStep() {
+            step++;
+            if (step <= questions.length) {
+                document.getElementById('question').innerText = questions[step-1];
+                document.getElementById('yesBtn').innerText = yesTexts[step-1];
+                
+                const colors = ["#2d1b33", "#1b2d33", "#332d1b", "#4a152c"];
+                document.body.style.background = colors[step-1];
+                
+                if(step === 4) {
+                    document.getElementById('yesBtn').style.transform = "scale(1.5)";
+                }
+            } else {
+                finalCelebration();
+            }
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            
+            const funnyNo = ["Try again!", "Nope!", "Catch me!", "Wrong way!", "Never!", "Haha!"];
+            btn.innerText = funnyNo[Math.floor(Math.random() * funnyNo.length)];
+        }
+
+        function finalCelebration() {
+            document.body.style.background = "#ff4d6d";
+            document.getElementById('container').innerHTML = `
+                <h1 style="font-size: 3rem;">YAAAAAY! 🎉<br>I Knew You'd Say YES! ❤️</h1>
+                <p style="font-size: 1.5rem;">You are officially stuck with me now! 😜</p>
+                <div style="font-size: 5rem;">🥰💍✨</div>
+            `;
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = ["❤️", "💖", "💘", "✨", "🌸"][Math.floor(Math.random() * 5)];
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+                document.body.appendChild(heart);
+            }, 100);
+        }
+
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.opacity = "0.2";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }, 600);
+    </script>
+</body>
+</html>
